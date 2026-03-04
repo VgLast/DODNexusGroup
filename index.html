@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOD Nexus Group - Império Digital</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-section { display: block; }
+        .page-section.hidden { display: none; }
+        .user-menu { display: none; }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+    </style>
+    
+    <style>
+    /* Estilo para o logótipo */
+    .logo-img {
+        height: 100px; /* Ajuste a altura conforme necessário */
+        width: auto;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 15px; /* Pequeno arredondado, opcional */
+    }
+    .logo-img:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 10px #D4AF37); /* Brilho dourado ao passar o rato */
+    }
+    /* Ajuste para mobile */
+    @media (max-width: 768px) {
+        .logo-img {
+            height: 150px;
+        }
+    }
+</style>
+    
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav-container"><div class="logo" onclick="window.showHome()">
+    <img src="https://i.postimg.cc/VL9Bkn2T/20260304-111802.png" 
+         alt="Logótipo DOD Nexus Group" 
+         class="logo-img">
+</div>
+           
+            
+            <div class="nav-menu">
+                <a onclick="window.showHome()" class="nav-link active">Home</a>
+                <a onclick="document.getElementById('divisoes')?.scrollIntoView({behavior: 'smooth'})" class="nav-link">Divisões</a>
+                <a onclick="document.getElementById('lideranca')?.scrollIntoView({behavior: 'smooth'})" class="nav-link">Liderança</a>
+                <a onclick="document.getElementById('contato')?.scrollIntoView({behavior: 'smooth'})" class="nav-link">Contato</a>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="window.openLogin()">Login</button>
+                <button class="btn btn-primary" onclick="window.openLogin()">Começar</button>
+            </div>
+            
+            <button class="mobile-menu-btn" onclick="window.toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home-section" class="page-section">
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">O Futuro é</span>
+                    <span class="title-highlight">Agora</span>
+                </h1>
+                <p class="hero-subtitle">
+                    DOD Nexus Group - Liderando a revolução digital através de tecnologia, 
+                    inovação e visão estratégica.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="window.exploreDivisions()">
+                        Explorar Divisões
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="window.watchVideo()">
+                        Ver Apresentação
+                    </button>
+                </div>
+            </div>
+            
+            <div class="floating-metrics">
+                <div class="metric-item">
+                    <span class="metric-value">8</span>
+                    <span class="metric-label">Divisões</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">R$ 2.5B</span>
+                    <span class="metric-label">Valor</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">847</span>
+                    <span class="metric-label">Colaboradores</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-value">156</span>
+                    <span class="metric-label">Projetos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIVISÕES -->
+        <section id="divisoes" class="divisions">
+            <div class="container">
+                <h2 class="section-title">
+                    Nossas <span class="text-gold">Divisões</span>
+                </h2>
+                <p class="section-subtitle">
+                    Cada divisão opera com autonomia estratégica
+                </p>
+                <div class="divisions-grid" id="divisions-container"></div>
+            </div>
+        </section>
+
+        <!-- LIDERANÇA -->
+        <section id="lideranca" class="leadership">
+            <div class="container">
+                <h2 class="section-title">
+                    Liderança <span class="text-gold">Executiva</span>
+                </h2>
+                <div class="org-chart" id="org-chart"></div>
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🌍</span>
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Países</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-number">47</span>
+                    <span class="stat-label">Prêmios</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💡</span>
+                    <span class="stat-number">89</span>
+                    <span class="stat-label">Patentes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🤝</span>
+                    <span class="stat-number">234</span>
+                    <span class="stat-label">Parceiros</span>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- DOD DIGITAL -->
+    <section id="page-digital" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="🌐">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Digital</h1>
+            <p class="division-subtitle">Desenvolvimento de Web, Apps e Experiências Digitais.</p>
+        </header>
+
+        <div class="division-stats"></div>
+        <section class="services-grid"></section>
+
+        <section style="padding: 4rem 2rem; text-align: center; background: linear-gradient(135deg, #1A1A1A, #0A0A0A);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">
+                Vamos construir algo <span class="text-gold">incrível</span> juntos?
+            </h2>
+            <button class="btn btn-primary btn-large" onclick="window.openLogin()">
+                Iniciar Projeto
+            </button>
+        </section>
+    </section>
+
+    <!-- DOD MUSIC -->
+    <section id="page-music" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="♪">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Music</h1>
+            <p class="division-subtitle">Produção Musical e Distribuição com blockchain.</p>
+        </header>
+
+        <div class="division-stats"></div>
+        <section class="artists-grid"></section>
+    </section>
+
+    <!-- DOD MEDIA -->
+    <section id="page-media" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="🎬">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Media</h1>
+            <p class="division-subtitle">Produção Audiovisual e Conteúdo Premium.</p>
+        </header>
+
+        <div class="division-stats"></div>
+
+        <div class="featured-production">
+            <span style="color: #D4AF37;">Em Destaque</span>
+            <h2 style="font-size: 2rem; margin: 1rem 0;">Nexus: O Despertar</h2>
+            <p>Série original com 8 episódios</p>
+        </div>
+
+        <section class="productions-grid"></section>
+    </section>
+
+    <!-- DOD MARKETING -->
+    <section id="page-marketing" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="📱">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Marketing</h1>
+            <p class="division-subtitle">Marketing Digital e Estratégias de Growth.</p>
+        </header>
+
+        <div class="division-stats"></div>
+        <section class="cases-grid"></section>
+    </section>
+
+    <!-- DOD TECH -->
+    <section id="page-tech" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="💻">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Tech</h1>
+            <p class="division-subtitle">Pesquisa em IA, Blockchain e Tecnologias.</p>
+        </header>
+
+        <div class="division-stats"></div>
+        <section class="tech-grid"></section>
+
+        <div class="research-area">
+            <h2 style="color: #D4AF37;">🔬 Projeto Nexus AI</h2>
+            <p style="color: #9CA3AF;">Modelo de IA com 98.5% de precisão</p>
+        </div>
+    </section>
+
+    <!-- DOD VENTURES -->
+    <section id="page-ventures" class="page-section hidden">
+        <div class="back-button" onclick="window.goBack()">
+            <span>←</span> Voltar
+        </div>
+
+        <header class="division-header" data-icon="🚀">
+            <h1 class="division-title"><span class="text-gold">DOD</span> Ventures</h1>
+            <p class="division-subtitle">Investimentos e Incubadora de Startups.</p>
+        </header>
+
+        <div class="division-stats"></div>
+        <section class="investment-tiers"></section>
+
+        <section style="padding: 4rem 2rem; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Tem uma startup inovadora?</h2>
+            <button class="btn btn-primary btn-large" onclick="window.openLogin()">Enviar Pitch</button>
+        </section>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato" class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-logo" onclick="window.showHome()">
+                    <span class="logo-dod">DOD</span>
+                    <span class="logo-nexus">NEXUS</span>
+                </div>
+                <p class="footer-description">
+                    Construindo o futuro através da inovação.
+                </p>
+                <p class="copyright">© 2024 DOD Nexus Group</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Divisões</h4>
+                    <ul>
+                        <li onclick="window.openDivision('digital')">DOD Digital</li>
+                        <li onclick="window.openDivision('music')">DOD Music</li>
+                        <li onclick="window.openDivision('media')">DOD Media</li>
+                        <li onclick="window.openDivision('marketing')">DOD Marketing</li>
+                        <li onclick="window.openDivision('tech')">DOD Tech</li>
+                        <li onclick="window.openDivision('ventures')">DOD Ventures</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li>Termos de Uso</li>
+                        <li>Privacidade</li>
+                        <li>Compliance</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li>ceo@dodnexus.com</li>
+                        <li>+351 000 000 000</li>
+                        <li>Lisboa, Portugal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+    
+    <!-- Script de fallback adicional -->
+    <script>
+        // Garantir que funções existam mesmo se algo falhar
+        window.system = window.system || {};
+        window.openDivision = window.openDivision || function(id) { 
+            console.log('Abrindo divisão:', id);
+            alert(`Divisão ${id} - Em desenvolvimento`);
+        };
+        window.showHome = window.showHome || function() { 
+            window.location.hash = '';
+            location.reload();
+        };
+        window.goBack = window.showHome;
+        window.exploreDivisions = window.exploreDivisions || function() {
+            document.getElementById('divisoes')?.scrollIntoView({behavior: 'smooth'});
+        };
+        window.watchVideo = window.watchVideo || function() {
+            alert('Vídeo institucional em breve!');
+        };
+        window.openLogin = window.openLogin || function() {
+            alert('Sistema de login em desenvolvimento!');
+        };
+        window.toggleMobileMenu = window.toggleMobileMenu || function() {
+            const menu = document.querySelector('.nav-menu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            if (menu && btn) {
+                menu.classList.toggle('active');
+                btn.classList.toggle('active');
+                if (menu.classList.contains('active')) {
+                    menu.style.display = 'flex';
+                } else {
+                    menu.style.display = '';
+                }
+            }
+        };
+    </script>
+</body>
+</html>
